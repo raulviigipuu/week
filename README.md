@@ -21,6 +21,16 @@ What this does:
 - Runs `tests/date-utils.test.mjs` with Node's built-in test runner.
 - Uses `TZ=America/New_York` in the test script to make DST edge-case checks deterministic.
 
+## Deployment
+
+Before uploading a release, update local CSS, JavaScript, and favicon URLs with a
+new cache-busting version and regenerate `upload_map.json`:
+
+```sh
+jbang update.java
+deploy_ftp
+```
+
 ## Ideas
 
 ## Food for thought

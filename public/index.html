@@ -1,40 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://stats.nonzero.ee; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://stats.nonzero.ee; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
-  <meta name="description"
-    content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and more.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://stats.nonzero.ee; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://stats.nonzero.ee; object-src 'none'; base-uri 'self'">
+    <meta name="description"
+        content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and live timestamps.">
 
-  <!-- OpenGraph tags-->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Date Dashboard">
-  <meta property="og:description"
-    content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and more.">
-  <meta property="og:url" content="https://raul.viigipuu.ee/apps/week/">
-  <meta property="og:image" content="https://raul.viigipuu.ee/apps/week/images/image.jpg">
-  <meta property="og:locale" content="en_US">
+    <!-- OpenGraph tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Date Dashboard">
+    <meta property="og:description"
+        content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and live timestamps.">
+    <meta property="og:url" content="https://raul.viigipuu.ee/apps/week/">
+    <meta property="og:image" content="https://raul.viigipuu.ee/apps/week/images/image.jpg">
+    <meta property="og:locale" content="en_US">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Date Dashboard">
-  <meta name="twitter:description"
-    content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and more.">
-  <meta name="twitter:image" content="https://raul.viigipuu.ee/apps/week/images/image.jpg">
-  <meta name="twitter:url" content="https://raul.viigipuu.ee/apps/week/">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Date Dashboard">
+    <meta name="twitter:description"
+        content="Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and live timestamps.">
+    <meta name="twitter:image" content="https://raul.viigipuu.ee/apps/week/images/image.jpg">
+    <meta name="twitter:url" content="https://raul.viigipuu.ee/apps/week/">
 
-  <link rel="canonical" href="https://raul.viigipuu.ee/apps/week/">
+    <link rel="canonical" href="https://raul.viigipuu.ee/apps/week/">
+    <link rel="icon" href="./favicon.ico?v=20261219003404" type="image/x-icon">
 
-  <script type="application/ld+json">
+    <link rel="stylesheet" href="./css/reset.css?v=20261219003404">
+    <link rel="stylesheet" href="./css/base.css?v=20261219003404">
+    <link rel="stylesheet" href="./css/style.css?v=20261219003404">
+
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "WebApplication",
     "name": "Date Dashboard",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web",
     "url": "https://raul.viigipuu.ee/apps/week/",
-    "description": "Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and more.",
+    "description": "Today's Date Snapshot — week number, quarter, day of year, year progress, moon phase, solstice countdown, and live timestamps.",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
@@ -54,109 +61,96 @@
   }
   </script>
 
-
-  <title>Date Dashboard</title>
-  <link rel="stylesheet" href="./styles.css">
+    <title>Date Dashboard — Week Number &amp; Year Snapshot</title>
 </head>
 
 <body>
-  <header>
-    <h1 class="year" id="currentYear" aria-live="polite">Loading...</h1>
-    <p class="date" id="currentDate" aria-live="polite">Loading...</p>
-  </header>
+    <noscript>
+        <div class="noscript">JavaScript is required to display live date and week metrics.</div>
+    </noscript>
 
-  <main aria-labelledby="dashboardHeading">
-    <h2 id="dashboardHeading" class="sr-only">Date Dashboard Metrics</h2>
-    <div class="container-wrapper">
-      <div class="container">
-        <div class="label">Current Week Number:</div>
-        <div class="value">
-          <div id="weekNumber" aria-live="polite" aria-label="Current ISO week number">Loading...</div>
-          <div class="timestamp-style">
-            <span class="label">ISO week:</span>
-            <span class="code" id="isoWeek" aria-live="polite">Loading...</span>
-          </div>
-        </div>
-      </div>
-      <div class="container">
-        <div class="label">Day Number in Year:</div>
-        <div class="value">
-          <div id="dayOfYear" aria-live="polite">Loading...</div>
-          <div class="timestamp-style">
-            <span class="label">of</span>
-            <span class="code" id="totalDays">365</span>
-          </div>
-        </div>
-      </div>
-      <div class="container">
-        <div class="label">Year Progress:</div>
-        <div class="value" id="yearProgress" aria-live="polite">Loading...</div>
-        <div class="progress-bar-wrapper">
-          <div class="progress-bar" id="progressFill"></div>
-        </div>
-      </div>
-      <div class="container">
-        <div class="label">Quarter:</div>
-        <div class="value">
-          <div id="quarterMain" aria-live="polite">Q2</div>
-          <div class="timestamp-style">
-            <span class="label">of</span>
-            <span class="code" id="quarterYear" aria-live="polite">2025</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <main class="app-shell" aria-labelledby="dashboardHeading">
+        <section class="dashboard-stage">
+            <h2 id="dashboardHeading" class="sr-only">Date Dashboard Metrics</h2>
 
-    <div id="newYearCountdownSection" class="timestamp-style">
-      <span class="label">Countdown to New Year 🎉:</span>
-      <span class="code" id="newYearCountdown" role="timer" aria-live="off">Loading...</span>
-    </div>
+            <header class="stage-header">
+                <p class="eyebrow">Date Dashboard</p>
+                <h1 class="year" id="currentYear">—</h1>
+                <p class="date" id="currentDate">Loading...</p>
+            </header>
 
-    <div id="solsticeInfo" class="timestamp-style" aria-live="polite"></div>
+            <section class="metrics-grid" aria-label="Core date metrics">
+                <article class="metric-card metric-card--hero">
+                    <span class="metric-label">Current Week</span>
+                    <div class="metric-value" id="weekNumber" aria-label="Current ISO week number">—</div>
+                    <p class="metric-sub">ISO <span class="code" id="isoWeek">—</span></p>
+                </article>
 
-    <div id="moonPhaseSection" class="timestamp-style">
-      <span class="label">Moon phase:</span>
-      <span class="code" id="moonPhaseText" aria-live="polite">Loading...</span>
-    </div>
+                <article class="metric-card">
+                    <span class="metric-label">Day of Year</span>
+                    <div class="metric-value" id="dayOfYear">—</div>
+                    <p class="metric-sub">of <span class="code" id="totalDays">—</span></p>
+                </article>
 
-    <div id="loadTimeCard" style="margin-top: 40px; font-size: 14px; color: #555; opacity: 0.85">
-      <table style="margin: 0 auto; font-family: monospace; border-spacing: 0 6px">
-        <tr>
-          <td style="font-weight: bold; text-align: right; padding-right: 8px">
-            Local:
-          </td>
-          <td class="time-cell">
-            <time id="gmtTime" datetime="2025-01-01T00:00:00Z">Loading...</time>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight: bold; text-align: right; padding-right: 8px">
-            UTC:
-          </td>
-          <td class="time-cell">
-            <time id="utcTime" datetime="2025-01-01T00:00:00Z">Loading...</time>
-          </td>
-        </tr>
-        <tr>
-          <td style="font-weight: bold; text-align: right; padding-right: 8px">
-            Unix:
-          </td>
-          <td id="unixTime" style="text-align: left; font-family: monospace"></td>
-        </tr>
-      </table>
-    </div>
-  </main>
+                <article class="metric-card">
+                    <span class="metric-label">Year Progress</span>
+                    <div class="metric-value" id="yearProgress">—</div>
+                    <div class="progress-bar-wrapper" aria-hidden="true">
+                        <div class="progress-bar" id="progressFill"></div>
+                    </div>
+                </article>
 
-  <script type="module" src="./app.js"></script>
-  <script>
-    // Put domain into the recorded path so each site stays separable
-    window.goatcounter = {
-      path: function (p) {
-        return location.host + location.pathname;
-      }
-    };
-  </script>
-  <script data-goatcounter="https://stats.nonzero.ee/count" async src="https://stats.nonzero.ee/count.js"></script>
+                <article class="metric-card">
+                    <span class="metric-label">Quarter</span>
+                    <div class="metric-value" id="quarterMain">—</div>
+                    <p class="metric-sub">of <span class="code" id="quarterYear">—</span></p>
+                </article>
+            </section>
+
+            <section class="info-panel" aria-label="Calendar milestones">
+                <div class="info-row">
+                    <span class="info-label">🎉 New Year</span>
+                    <span class="info-value info-value--mono" id="newYearCountdown" role="timer">—</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">☀️ Next Solstice</span>
+                    <span class="info-value" id="solsticeText">—</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🌙 Moon Phase</span>
+                    <span class="info-value" id="moonPhaseText">—</span>
+                </div>
+            </section>
+
+            <section class="timestamps-panel" aria-label="Live timestamps">
+                <table class="timestamps-table">
+                    <tr>
+                        <th scope="row">Local</th>
+                        <td><time id="gmtTime" datetime="">—</time></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">UTC</th>
+                        <td><time id="utcTime" datetime="">—</time></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Unix</th>
+                        <td id="unixTime">—</td>
+                    </tr>
+                </table>
+            </section>
+        </section>
+    </main>
+
+    <script type="module" src="./app.js?v=20261219003404"></script>
+    <script>
+        // Put domain into the recorded path so each site stays separable
+        window.goatcounter = {
+            path: function (p) {
+                return location.host + location.pathname;
+            }
+        };
+    </script>
+    <script data-goatcounter="https://stats.nonzero.ee/count" async src="https://stats.nonzero.ee/count.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,244 @@
+.app-shell {
+    width: min(100%, 38rem);
+    max-width: 100%;
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vh, 2rem) 1rem;
+    display: grid;
+    align-items: center;
+}
+
+.dashboard-stage {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    display: grid;
+    gap: 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    border-radius: 8px;
+    background: rgba(248, 246, 255, 0.86);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+}
+
+/* ---------- Header ---------- */
+.stage-header {
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.year {
+    color: var(--text);
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
+    font-weight: 950;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    color: var(--muted);
+    font-size: clamp(0.96rem, 3.8vw, 1.1rem);
+    font-weight: 800;
+}
+
+/* ---------- Metrics grid ---------- */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.metric-card {
+    display: grid;
+    gap: 0.25rem;
+    align-content: center;
+    justify-items: center;
+    padding: 1.05rem 0.85rem;
+    border: 2px solid rgba(25, 24, 59, 0.09);
+    border-radius: 8px;
+    background: var(--surface-strong);
+    box-shadow: 0 8px 22px rgba(34, 30, 88, 0.07);
+    text-align: center;
+    min-width: 0;
+}
+
+.metric-card--hero {
+    border-color: transparent;
+    color: #ffffff;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0)),
+        linear-gradient(135deg, var(--indigo), var(--violet) 55%, var(--sky));
+    box-shadow: 0 8px 0 #3a2ea8, 0 16px 26px rgba(58, 46, 168, 0.24);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.metric-card--hero .metric-label {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.metric-value {
+    color: var(--ink-on-bright);
+    font-size: clamp(2.15rem, 9vw, 3.1rem);
+    font-weight: 950;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-card--hero .metric-value {
+    color: #ffffff;
+}
+
+.metric-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-card--hero .metric-sub {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.metric-sub .code {
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 8px;
+    margin-top: 0.35rem;
+    border-radius: 999px;
+    background: rgba(25, 24, 59, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--indigo), var(--violet) 55%, var(--gold));
+    transition: width 350ms ease;
+}
+
+/* ---------- Info rows ---------- */
+.info-panel {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.95rem 1rem;
+    border: 2px solid rgba(25, 24, 59, 0.09);
+    border-radius: 8px;
+    background: var(--surface-strong);
+}
+
+.info-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(25, 24, 59, 0.12);
+}
+
+.info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 850;
+}
+
+.info-value {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.info-value--mono {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+/* ---------- Timestamps panel ---------- */
+.timestamps-panel {
+    padding: 0.85rem 1rem;
+    border: 2px dashed rgba(25, 24, 59, 0.16);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.52);
+}
+
+.timestamps-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.timestamps-table th {
+    width: 4.5rem;
+    padding: 0.2rem 0.65rem 0.2rem 0;
+    text-align: right;
+    font-weight: 800;
+    color: var(--text);
+    vertical-align: top;
+}
+
+.timestamps-table td {
+    padding: 0.2rem 0;
+    text-align: left;
+    word-break: break-word;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 26rem) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .info-value {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   getDayOfYear,
   getISOWeekString,
+  getMoonPhase,
   isLeapYear,
   getNewYearCountdownString,
 } from "../public/date-utils.mjs";
@@ -40,4 +41,11 @@ test("Day of year remains monotonic across DST transitions", () => {
 test("New year countdown uses local midnight", () => {
   const now = new Date("2026-12-31T20:00:00-05:00");
   assert.equal(getNewYearCountdownString(now), "0d 4h 0m 0s until 2027");
+});
+
+test("Moon phase reports illumination percentage (0% at new moon, 100% at full moon)", () => {
+  const newMoon = new Date(Date.UTC(2000, 0, 6, 18, 14));
+  const fullMoon = new Date(newMoon.getTime() + (29.530588853 / 2) * 86400000);
+  assert.equal(getMoonPhase(newMoon), "🌑 New Moon (0%)");
+  assert.equal(getMoonPhase(fullMoon), "🌕 Full Moon (100%)");
 });

@@ -15,25 +15,59 @@ const DEFAULT_TIMEZONE =
   Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const DEFAULT_LOCALE = Intl.DateTimeFormat().resolvedOptions().locale || "en-US";
 
-function getNextSolstice(today) {
+const els = {
+  currentYear: document.getElementById("currentYear"),
+  currentDate: document.getElementById("currentDate"),
+  weekNumber: document.getElementById("weekNumber"),
+  isoWeek: document.getElementById("isoWeek"),
+  dayOfYear: document.getElementById("dayOfYear"),
+  totalDays: document.getElementById("totalDays"),
+  yearProgress: document.getElementById("yearProgress"),
+  progressFill: document.getElementById("progressFill"),
+  quarterMain: document.getElementById("quarterMain"),
+  quarterYear: document.getElementById("quarterYear"),
+  newYearCountdown: document.getElementById("newYearCountdown"),
+  solsticeText: document.getElementById("solsticeText"),
+  moonPhaseText: document.getElementById("moonPhaseText"),
+  gmtTime: document.getElementById("gmtTime"),
+  utcTime: document.getElementById("utcTime"),
+  unixTime: document.getElementById("unixTime"),
+};
+
+function setTextIfChanged(el, text) {
+  if (el && el.textContent !== text) {
+    el.textContent = text;
+  }
+}
+
+function getNextSolstice(now) {
   for (const s of SOLSTICE_TABLE) {
-    if (s.date > today) {
+    if (s.date > now) {
       return s;
     }
   }
   return null;
 }
 
+function formatSolsticeCountdown(now, targetDate) {
+  const diffMs = targetDate - now;
+  if (diffMs < 86400000) {
+    const hours = Math.max(1, Math.ceil(diffMs / 3600000));
+    return `in ${hours} hour${hours !== 1 ? "s" : ""}`;
+  }
+
+  const days = Math.ceil(diffMs / 86400000);
+  return `${days} day${days !== 1 ? "s" : ""} left`;
+}
+
 function updateSolsticeInfo(now) {
-  const solsticeInfo = document.getElementById("solsticeInfo");
   const next = getNextSolstice(now);
 
   if (!next) {
-    solsticeInfo.textContent = `No solstice data beyond ${SOLSTICE_TABLE_END_YEAR}.`;
+    setTextIfChanged(els.solsticeText, `No data beyond ${SOLSTICE_TABLE_END_YEAR}`);
     return;
   }
 
-  const diffDays = Math.floor((next.date - now) / 86400000);
   const dateLabel = next.date.toLocaleDateString(DEFAULT_LOCALE, {
     weekday: "short",
     year: "numeric",
@@ -41,68 +75,63 @@ function updateSolsticeInfo(now) {
     day: "numeric",
     timeZone: DEFAULT_TIMEZONE,
   });
-  const daysText = `${diffDays} day${diffDays !== 1 ? "s" : ""} left`;
-
-  solsticeInfo.textContent = "";
-
-  const label = document.createElement("span");
-  label.className = "label";
-  label.textContent = "Next solstice ☀️:";
-
-  const value = document.createElement("span");
-  value.className = "code";
-  value.textContent = ` ${next.name} — ${dateLabel} (${daysText})`;
-
-  solsticeInfo.appendChild(label);
-  solsticeInfo.appendChild(document.createTextNode(" "));
-  solsticeInfo.appendChild(value);
+  const countdownText = formatSolsticeCountdown(now, next.date);
+  setTextIfChanged(els.solsticeText, `${next.name} — ${dateLabel} (${countdownText})`);
 }
 
 function updateUI(now) {
   const year = now.getFullYear();
   const totalDays = isLeapYear(year) ? 366 : 365;
 
-  document.getElementById("currentYear").textContent = year;
-  document.getElementById("currentDate").textContent = `${formatDate(now, {
-    locale: DEFAULT_LOCALE,
-    timeZone: DEFAULT_TIMEZONE,
-  })} (${DEFAULT_TIMEZONE})`;
+  setTextIfChanged(els.currentYear, String(year));
+  setTextIfChanged(
+    els.currentDate,
+    `${formatDate(now, {
+      locale: DEFAULT_LOCALE,
+      timeZone: DEFAULT_TIMEZONE,
+    })} · ${DEFAULT_TIMEZONE}`
+  );
 
   const { weekNo } = getISOWeekParts(now);
-  document.getElementById("weekNumber").textContent = weekNo;
-  document.getElementById("isoWeek").textContent = getISOWeekString(now);
+  setTextIfChanged(els.weekNumber, String(weekNo));
+  setTextIfChanged(els.isoWeek, getISOWeekString(now));
 
   const dayOfYear = getDayOfYear(now);
-  document.getElementById("dayOfYear").textContent = dayOfYear;
-  document.getElementById("totalDays").textContent = totalDays;
+  setTextIfChanged(els.dayOfYear, String(dayOfYear));
+  setTextIfChanged(els.totalDays, String(totalDays));
 
-  document.getElementById("gmtTime").textContent =
-    formatDateTime(now, {
+  const isoNow = now.toISOString();
+  setTextIfChanged(
+    els.gmtTime,
+    `${formatDateTime(now, {
       locale: "en-CA",
       timeZone: DEFAULT_TIMEZONE,
       hour12: false,
-    }) + ` (${DEFAULT_TIMEZONE})`;
-  document.getElementById("gmtTime").setAttribute("datetime", now.toISOString());
+    })} (${DEFAULT_TIMEZONE})`
+  );
+  els.gmtTime.setAttribute("datetime", isoNow);
 
-  document.getElementById("utcTime").textContent =
-    formatDateTime(now, {
+  setTextIfChanged(
+    els.utcTime,
+    `${formatDateTime(now, {
       locale: "en-CA",
       timeZone: "UTC",
       hour12: false,
-    }) + " (UTC)";
-  document.getElementById("utcTime").setAttribute("datetime", now.toISOString());
+    })} (UTC)`
+  );
+  els.utcTime.setAttribute("datetime", isoNow);
 
-  document.getElementById("unixTime").textContent = Math.floor(now.getTime() / 1000);
+  setTextIfChanged(els.unixTime, String(Math.floor(now.getTime() / 1000)));
 
   const progressPercent = ((dayOfYear / totalDays) * 100).toFixed(1);
-  document.getElementById("yearProgress").textContent = `${progressPercent}%`;
-  document.getElementById("progressFill").style.width = `${progressPercent}%`;
+  setTextIfChanged(els.yearProgress, `${progressPercent}%`);
+  els.progressFill.style.width = `${progressPercent}%`;
 
-  document.getElementById("quarterMain").textContent = getQuarterInfo(now);
-  document.getElementById("quarterYear").textContent = year;
+  setTextIfChanged(els.quarterMain, getQuarterInfo(now));
+  setTextIfChanged(els.quarterYear, String(year));
 
-  document.getElementById("moonPhaseText").textContent = getMoonPhase(now);
-  document.getElementById("newYearCountdown").textContent = getNewYearCountdownString(now);
+  setTextIfChanged(els.moonPhaseText, getMoonPhase(now));
+  setTextIfChanged(els.newYearCountdown, getNewYearCountdownString(now));
 }
 
 let clockIntervalId = null;

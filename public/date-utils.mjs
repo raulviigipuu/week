@@ -82,30 +82,32 @@ export function getMoonPhase(date) {
   const diff = date - knownNewMoon;
   const days = diff / 86400000;
   const phase = ((days % lunarCycle) + lunarCycle) % lunarCycle;
-  const percent = Math.round((phase / lunarCycle) * 100);
+  const illumination = Math.round(
+    ((1 - Math.cos((phase / lunarCycle) * 2 * Math.PI)) / 2) * 100
+  );
 
   let name = "";
   let emoji = "";
 
-  if (phase < 1) {
+  if (phase < 1 || phase >= lunarCycle - 1) {
     name = "New Moon";
     emoji = "🌑";
-  } else if (phase < 7.4) {
+  } else if (phase < 6.9) {
     name = "Waxing Crescent";
     emoji = "🌒";
-  } else if (phase < 8.4) {
+  } else if (phase < 7.9) {
     name = "First Quarter";
     emoji = "🌓";
-  } else if (phase < 14.8) {
+  } else if (phase < 14.27) {
     name = "Waxing Gibbous";
     emoji = "🌔";
-  } else if (phase < 15.8) {
+  } else if (phase < 15.27) {
     name = "Full Moon";
     emoji = "🌕";
-  } else if (phase < 22.1) {
+  } else if (phase < 21.65) {
     name = "Waning Gibbous";
     emoji = "🌖";
-  } else if (phase < 23.1) {
+  } else if (phase < 22.65) {
     name = "Last Quarter";
     emoji = "🌗";
   } else {
@@ -113,5 +115,5 @@ export function getMoonPhase(date) {
     emoji = "🌘";
   }
 
-  return `${emoji} ${name} (${percent}%)`;
+  return `${emoji} ${name} (${illumination}%)`;
 }
